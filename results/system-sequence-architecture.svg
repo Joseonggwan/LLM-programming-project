@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="2050" viewBox="0 0 2300 2050" role="img" aria-labelledby="title desc"><title id="title">AI 기반 경로 계획 및 설명 Agent 시퀀스 아키텍처</title><desc id="desc">서울 OSM 실경로 조회와 정적 평가 시나리오의 분기, 안전 규칙 판정, 선택형 YOLO 입력 및 선택형 OpenAI 설명 호출의 흐름을 보여주는 UML 시퀀스 다이어그램.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker><style>text{font-family:"Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif}</style></defs>
+<rect x="0" y="0" width="2300" height="2050" rx="0" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="0"/>
+<rect x="55" y="38" width="2190" height="126" rx="22" fill="#16354D" stroke="#16354D" stroke-width="1"/>
+<text x="95" y="83" text-anchor="start" font-size="19" font-weight="700" fill="#8CE0D1" class="">SYSTEM SEQUENCE · AI ROUTE PLANNING AGENT</text>
+<text x="95" y="130" text-anchor="start" font-size="37" font-weight="700" fill="#FFFFFF" class="">AI 기반 경로 계획 및 설명 Agent</text>
+<text x="2205" y="98" text-anchor="end" font-size="20" font-weight="500" fill="#D3E1E9" class="">경로 계산 → 안전 판정 → 근거 설명</text>
+<rect x="34" y="186" width="192" height="76" rx="16" fill="#FFFFFF" stroke="#16354D" stroke-width="2"/>
+<circle cx="130" cy="203" r="7" fill="#E98525"/>
+<line x1="130" y1="211" x2="130" y2="227" stroke="#16354D" stroke-width="2"/>
+<line x1="120" y1="217" x2="140" y2="217" stroke="#16354D" stroke-width="2"/>
+<line x1="130" y1="227" x2="121" y2="239" stroke="#16354D" stroke-width="2"/>
+<line x1="130" y1="227" x2="139" y2="239" stroke="#16354D" stroke-width="2"/>
+<text x="153" y="224" text-anchor="start" font-size="18" font-weight="700" fill="#16354D" class="">사용자</text>
+<line x1="130" y1="262" x2="130" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="259" y="186" width="192" height="76" rx="16" fill="#E7F5F2" stroke="#148F82" stroke-width="2"/>
+<text x="355" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">Streamlit</text>
+<text x="355" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">시연 UI</text>
+<line x1="355" y1="262" x2="355" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="484" y="186" width="192" height="76" rx="16" fill="#FFFFFF" stroke="#16354D" stroke-width="2"/>
+<text x="580" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">Nominatim</text>
+<text x="580" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">장소 좌표 검색</text>
+<line x1="580" y1="262" x2="580" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="580" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#63798A" class="">외부</text>
+<rect x="709" y="186" width="192" height="76" rx="16" fill="#FFFFFF" stroke="#16354D" stroke-width="2"/>
+<text x="805" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">OSRM Fixture</text>
+<text x="805" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">저장 경로 후보</text>
+<line x1="805" y1="262" x2="805" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="805" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#63798A" class="">외부</text>
+<rect x="934" y="186" width="192" height="76" rx="16" fill="#E7F5F2" stroke="#148F82" stroke-width="2"/>
+<text x="1030" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">서울 OSM</text>
+<text x="1030" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">방향 그래프</text>
+<line x1="1030" y1="262" x2="1030" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="1159" y="186" width="192" height="76" rx="16" fill="#E7F5F2" stroke="#148F82" stroke-width="2"/>
+<text x="1255" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">A* 탐색</text>
+<text x="1255" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">경로 엔진</text>
+<line x1="1255" y1="262" x2="1255" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="1384" y="186" width="192" height="76" rx="16" fill="#FFFFFF" stroke="#16354D" stroke-width="2"/>
+<text x="1480" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">YOLO</text>
+<text x="1480" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">선택형 감지</text>
+<line x1="1480" y1="262" x2="1480" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="1609" y="186" width="192" height="76" rx="16" fill="#E7F5F2" stroke="#148F82" stroke-width="2"/>
+<text x="1705" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">안전 규칙</text>
+<text x="1705" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">allow / block / review</text>
+<line x1="1705" y1="262" x2="1705" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="1834" y="186" width="192" height="76" rx="16" fill="#E7F5F2" stroke="#148F82" stroke-width="2"/>
+<text x="1930" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#16354D" class="">Planner</text>
+<text x="1930" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">선택·결과 통합</text>
+<line x1="1930" y1="262" x2="1930" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="2059" y="186" width="192" height="76" rx="16" fill="#F2ECFA" stroke="#7655A6" stroke-width="2"/>
+<text x="2155" y="215" text-anchor="middle" font-size="18" font-weight="700" fill="#7655A6" class="">OpenAI Responses</text>
+<text x="2155" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#63798A" class="">선택형 설명</text>
+<line x1="2155" y1="262" x2="2155" y2="1910" stroke="#9AAEBB" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="2155" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#63798A" class="">외부</text>
+<rect x="55" y="292" width="2190" height="1150" rx="8" fill="none" stroke="#16354D" stroke-width="2"/>
+<rect x="55" y="292" width="110" height="38" rx="5" fill="#E98525" stroke="#16354D" stroke-width="2"/>
+<text x="110" y="318" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" class="">alt</text>
+<text x="180" y="318" text-anchor="start" font-size="19" font-weight="700" fill="#16354D" class="">사용자가 선택한 경로 입력 방식</text>
+<text x="84" y="366" text-anchor="start" font-size="18" font-weight="700" fill="#148F82" class="">[A] 장소 기반 서울 OSM 경로 탐색</text>
+<line x1="145" y1="400" x2="340" y2="400" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="165" cy="400" r="13" fill="#E98525"/>
+<text x="165" y="405" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">1</text>
+<rect x="156.0" y="371" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="390" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">출발·도착 장소명과 최적화 목적</text>
+<line x1="370" y1="447" x2="565" y2="447" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="447" r="13" fill="#E98525"/>
+<text x="390" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">2</text>
+<rect x="381.0" y="418" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="467.5" y="437" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">장소 검색 버튼을 누를 때 좌표 조회</text>
+<line x1="565" y1="494" x2="370" y2="494" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="494" r="13" fill="#148F82"/>
+<text x="390" y="499" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">3</text>
+<rect x="382.5" y="465" width="170" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="467.5" y="484" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">검색된 좌표 후보</text>
+<line x1="145" y1="541" x2="340" y2="541" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="165" cy="541" r="13" fill="#E98525"/>
+<text x="165" y="546" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">4</text>
+<rect x="156.0" y="512" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="531" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">좌표 후보 확인·선택</text>
+<line x1="370" y1="588" x2="1240" y2="588" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="588" r="13" fill="#E98525"/>
+<text x="390" y="593" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">5</text>
+<rect x="678.1" y="559" width="253.79999999999998" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="805.0" y="578" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">좌표와 거리/시간 목적 전달</text>
+<line x1="1240" y1="635" x2="1045" y2="635" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="1065" cy="635" r="13" fill="#E98525"/>
+<text x="1065" y="640" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">6</text>
+<rect x="1056.0" y="606" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1142.5" y="625" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">차량 방향 간선·비용 조회</text>
+<line x1="1045" y1="682" x2="1240" y2="682" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="1065" cy="682" r="13" fill="#148F82"/>
+<text x="1065" y="687" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">7</text>
+<rect x="1056.0" y="653" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1142.5" y="672" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">정적 도로 그래프 반환</text>
+<line x1="1240" y1="729" x2="370" y2="729" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="729" r="13" fill="#148F82"/>
+<text x="390" y="734" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">8</text>
+<rect x="669.64" y="700" width="270.71999999999997" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="805.0" y="719" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">경로·거리·추정시간·스냅 거리</text>
+<line x1="370" y1="776" x2="1690" y2="776" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="776" r="13" fill="#E98525"/>
+<text x="390" y="781" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">9</text>
+<rect x="886.1800000000001" y="747" width="287.64" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1030.0" y="766" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">센서 위험 입력 검사 (미연결)</text>
+<line x1="1720" y1="823" x2="1915" y2="823" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="1740" cy="823" r="13" fill="#148F82"/>
+<text x="1740" y="828" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">10</text>
+<rect x="1731.0" y="794" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1817.5" y="813" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">review · 추천 보류</text>
+<line x1="1915" y1="870" x2="370" y2="870" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="870" r="13" fill="#148F82"/>
+<text x="390" y="875" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">11</text>
+<rect x="1032.52" y="841" width="219.95999999999998" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1142.5" y="860" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">화면용 경로와 판정 통합</text>
+<line x1="340" y1="917" x2="145" y2="917" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="165" cy="917" r="13" fill="#148F82"/>
+<text x="165" y="922" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">12</text>
+<rect x="156.0" y="888" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="907" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">경로 지도·수치·검토 안내</text>
+<line x1="72" y1="951" x2="2228" y2="951" stroke="#C9D5DD" stroke-width="1.5" stroke-dasharray="5 6"/>
+<rect x="55" y="934" width="95" height="34" rx="5" fill="#E98525" stroke="#16354D" stroke-width="1"/>
+<text x="102" y="957" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF" class="">else</text>
+<text x="170" y="987" text-anchor="start" font-size="18" font-weight="700" fill="#148F82" class="">[B] 정적 평가 시나리오 (저장된 OSRM fixture)</text>
+<line x1="145" y1="1020" x2="340" y2="1020" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="165" cy="1020" r="13" fill="#E98525"/>
+<text x="165" y="1025" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">1</text>
+<rect x="156.0" y="991" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="1010" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">시나리오 선택·분석 요청</text>
+<line x1="370" y1="1067" x2="790" y2="1067" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1067" r="13" fill="#E98525"/>
+<text x="390" y="1072" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">2</text>
+<rect x="461.56" y="1038" width="236.88" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="580.0" y="1057" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">저장된 후보 경로 불러오기</text>
+<line x1="790" y1="1114" x2="370" y2="1114" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1114" r="13" fill="#148F82"/>
+<text x="390" y="1119" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">3</text>
+<rect x="461.56" y="1085" width="236.88" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="580.0" y="1104" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">경로·거리·시간·기동 정보</text>
+<line x1="370" y1="1161" x2="1690" y2="1161" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1161" r="13" fill="#E98525"/>
+<text x="390" y="1166" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">4</text>
+<rect x="894.64" y="1132" width="270.71999999999997" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1030.0" y="1151" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">경로별 신호·보행자·차선 위험</text>
+<line x1="1720" y1="1208" x2="1915" y2="1208" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="1740" cy="1208" r="13" fill="#148F82"/>
+<text x="1740" y="1213" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">5</text>
+<rect x="1731.0" y="1179" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1817.5" y="1198" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">경로별 allow / block / review</text>
+<line x1="1915" y1="1255" x2="1270" y2="1255" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="1290" cy="1255" r="13" fill="#E98525"/>
+<text x="1290" y="1260" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">6</text>
+<rect x="1414.84" y="1226" width="355.32" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1592.5" y="1245" text-anchor="middle" font-size="18" font-weight="600" fill="#E98525" class="">allow 경로 geometry만 전달</text>
+<line x1="1270" y1="1302" x2="1915" y2="1302" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="1290" cy="1302" r="13" fill="#148F82"/>
+<text x="1290" y="1307" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">7</text>
+<rect x="1457.14" y="1273" width="270.71999999999997" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1592.5" y="1292" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">허용 후보 탐색·예상시간 순위</text>
+<line x1="1915" y1="1349" x2="370" y2="1349" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1349" r="13" fill="#148F82"/>
+<text x="390" y="1354" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">8</text>
+<rect x="998.6800000000001" y="1320" width="287.64" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1142.5" y="1339" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">가장 빠른 허용 경로 또는 보류</text>
+<line x1="340" y1="1396" x2="145" y2="1396" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="165" cy="1396" r="13" fill="#148F82"/>
+<text x="165" y="1401" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">9</text>
+<rect x="156.0" y="1367" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="1386" text-anchor="middle" font-size="18" font-weight="600" fill="#148F82" class="">후보 비교·선택 근거 표시</text>
+<rect x="55" y="1465" width="2190" height="230" rx="8" fill="none" stroke="#16354D" stroke-width="2"/>
+<rect x="55" y="1465" width="110" height="38" rx="5" fill="#148F82" stroke="#16354D" stroke-width="2"/>
+<text x="110" y="1491" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" class="">opt</text>
+<text x="180" y="1491" text-anchor="start" font-size="19" font-weight="700" fill="#16354D" class="">웹캠 객체 탐지 실험 · 경로 정합 전에는 승인 근거로 사용하지 않음</text>
+<line x1="145" y1="1520" x2="340" y2="1520" stroke="#148F82" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="165" cy="1520" r="13" fill="#148F82"/>
+<text x="165" y="1525" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">1</text>
+<rect x="156.0" y="1491" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="1510" text-anchor="middle" font-size="16" font-weight="600" fill="#148F82" class="">웹캠 모드와 카메라 시작</text>
+<line x1="370" y1="1561" x2="1465" y2="1561" stroke="#148F82" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1561" r="13" fill="#148F82"/>
+<text x="390" y="1566" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">2</text>
+<rect x="789.66" y="1532" width="255.67999999999998" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="917.5" y="1551" text-anchor="middle" font-size="16" font-weight="600" fill="#148F82" class="">프레임을 앱 서버에서 로컬 처리</text>
+<line x1="1465" y1="1602" x2="370" y2="1602" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1602" r="13" fill="#148F82"/>
+<text x="390" y="1607" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">3</text>
+<rect x="827.26" y="1573" width="180.48" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="917.5" y="1592" text-anchor="middle" font-size="16" font-weight="600" fill="#148F82" class="">객체 종류·신뢰도 반환</text>
+<line x1="370" y1="1643" x2="1690" y2="1643" stroke="#148F82" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1643" r="13" fill="#148F82"/>
+<text x="390" y="1648" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">4</text>
+<rect x="879.6" y="1614" width="300.79999999999995" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1030.0" y="1633" text-anchor="middle" font-size="16" font-weight="600" fill="#148F82" class="">위험 관측을 review 사유에 추가</text>
+<line x1="1720" y1="1684" x2="1915" y2="1684" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="1740" cy="1684" r="13" fill="#148F82"/>
+<text x="1740" y="1689" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">5</text>
+<rect x="1731.0" y="1655" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1817.5" y="1674" text-anchor="middle" font-size="16" font-weight="600" fill="#148F82" class="">위치 미정합 → 검토 유지</text>
+<rect x="55" y="1710" width="2190" height="200" rx="8" fill="none" stroke="#16354D" stroke-width="2"/>
+<rect x="55" y="1710" width="110" height="38" rx="5" fill="#7655A6" stroke="#16354D" stroke-width="2"/>
+<text x="110" y="1736" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" class="">opt</text>
+<text x="180" y="1736" text-anchor="start" font-size="19" font-weight="700" fill="#16354D" class="">계획을 바꾸지 않고 입력 근거를 한국어로 설명</text>
+<line x1="145" y1="1762" x2="340" y2="1762" stroke="#7655A6" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="165" cy="1762" r="13" fill="#7655A6"/>
+<text x="165" y="1767" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">1</text>
+<rect x="157.5" y="1733" width="170" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="1752" text-anchor="middle" font-size="16" font-weight="600" fill="#7655A6" class="">설명 생성 요청</text>
+<line x1="370" y1="1806" x2="2140" y2="1806" stroke="#7655A6" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1806" r="13" fill="#7655A6"/>
+<text x="390" y="1811" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">2</text>
+<rect x="1097.08" y="1777" width="315.84" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1255.0" y="1796" text-anchor="middle" font-size="16" font-weight="600" fill="#7655A6" class="">확정 계획·근거와 JSON Schema</text>
+<line x1="2140" y1="1850" x2="370" y2="1850" stroke="#7655A6" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="390" cy="1850" r="13" fill="#7655A6"/>
+<text x="390" y="1855" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">3</text>
+<rect x="1149.72" y="1821" width="210.56" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1255.0" y="1840" text-anchor="middle" font-size="16" font-weight="600" fill="#7655A6" class="">요약·비교·구간 설명 반환</text>
+<line x1="340" y1="1894" x2="145" y2="1894" stroke="#7655A6" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<circle cx="165" cy="1894" r="13" fill="#7655A6"/>
+<text x="165" y="1899" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" class="">4</text>
+<rect x="156.0" y="1865" width="173" height="25" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="242.5" y="1884" text-anchor="middle" font-size="16" font-weight="600" fill="#7655A6" class="">설명 표시 (경로 결정은 불변)</text>
+<line x1="65" y1="1933" x2="2235" y2="1933" stroke="#CBD6DE" stroke-width="1.5"/>
+<line x1="105" y1="1973" x2="190" y2="1973" stroke="#E98525" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="205" y="1980" text-anchor="start" font-size="15" font-weight="400" fill="#21384A" class="">호출</text>
+<line x1="330" y1="1973" x2="415" y2="1973" stroke="#148F82" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<text x="430" y="1980" text-anchor="start" font-size="15" font-weight="400" fill="#21384A" class="">응답</text>
+<rect x="560" y="1957" width="75" height="30" rx="5" fill="#E98525" stroke="#16354D" stroke-width="1"/>
+<text x="598" y="1978" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF" class="">opt</text>
+<text x="650" y="1980" text-anchor="start" font-size="15" font-weight="400" fill="#21384A" class="">선택 실행 구간</text>
+<text x="2250" y="1980" text-anchor="end" font-size="15" font-weight="400" fill="#63798A" class="">센서 미연결 시 안전 판정은 review · 실시간 교통 미반영</text>
+</svg>

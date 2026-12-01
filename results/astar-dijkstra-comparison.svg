@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1530" viewBox="0 0 1920 1530" role="img" aria-labelledby="title desc">
+<title id="title">서울 OSM 그래프에서 A*와 Dijkstra 비교</title>
+<desc id="desc">6개 출발 도착 사례에서 거리와 시간 목적을 비교한 12개 실행의 확장 노드 수와 목적 비용 일치 결과.</desc>
+<rect width="100%" height="100%" fill="#F6F8FB"/>
+<text x="70" y="82" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="43" font-weight="700" fill="#14243A">A*와 Dijkstra 경로 탐색 비교</text>
+<text x="72" y="132" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="24" fill="#526277">동일한 서울 OSM 그래프 · 동일한 시작/도착 스냅 · 동일한 거리 또는 시간 비용</text>
+<rect x="1455" y="44" width="390" height="92" rx="22" fill="#E0F2EE"/>
+<text x="1650" y="83" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#0D6D5F">목적 비용 일치</text>
+<text x="1650" y="119" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="29" font-weight="700" fill="#0D6D5F">12 / 12 실행</text>
+<circle cx="685" cy="194" r="10" fill="#147D73"/><text x="705" y="202" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="21" fill="#344357">A*</text>
+<circle cx="785" cy="194" r="10" fill="#8995A5"/><text x="805" y="202" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="21" fill="#344357">Dijkstra (휴리스틱 0)</text>
+<text x="72" y="260" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="18" fill="#69788B">사례 / 목적</text>
+<text x="665" y="260" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="18" fill="#69788B">확장한 그래프 노드 수</text>
+<text x="1745" y="260" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="18" fill="#69788B">A* 감소</text>
+<line x1="665.0" y1="280" x2="665.0" y2="1370" stroke="#DFE5EC" stroke-width="1"/>
+<text x="665.0" y="286" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#708094">0</text>
+<line x1="910.0" y1="280" x2="910.0" y2="1370" stroke="#DFE5EC" stroke-width="1"/>
+<text x="910.0" y="286" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#708094">4,000</text>
+<line x1="1155.0" y1="280" x2="1155.0" y2="1370" stroke="#DFE5EC" stroke-width="1"/>
+<text x="1155.0" y="286" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#708094">8,000</text>
+<line x1="1400.0" y1="280" x2="1400.0" y2="1370" stroke="#DFE5EC" stroke-width="1"/>
+<text x="1400.0" y="286" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#708094">12,000</text>
+<line x1="1645.0" y1="280" x2="1645.0" y2="1370" stroke="#DFE5EC" stroke-width="1"/>
+<text x="1645.0" y="286" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#708094">16,000</text>
+<text x="72" y="315" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#22344A">서울시청 → 서울역 인근</text>
+<line x1="72" y1="328" x2="1835" y2="328" stroke="#E3E8EF"/>
+<text x="110" y="367" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · A*</text>
+<rect x="665" y="352" width="9.2" height="14" rx="7" fill="#147D73"/>
+<text x="684.2" y="366" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">151</text>
+<text x="110" y="385" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · Dijkstra</text>
+<rect x="665" y="370" width="236.3" height="14" rx="7" fill="#8995A5"/>
+<text x="911.3" y="384" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">3,858</text>
+<text x="1745" y="380" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−96.1%</text>
+<text x="110" y="415" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · A*</text>
+<rect x="665" y="400" width="87.6" height="14" rx="7" fill="#147D73"/>
+<text x="762.6" y="414" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">1,431</text>
+<text x="110" y="433" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · Dijkstra</text>
+<rect x="665" y="418" width="157.2" height="14" rx="7" fill="#8995A5"/>
+<text x="832.2" y="432" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">2,566</text>
+<text x="1745" y="428" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−44.2%</text>
+<text x="72" y="487" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#22344A">서울시청 → 명동 인근</text>
+<line x1="72" y1="500" x2="1835" y2="500" stroke="#E3E8EF"/>
+<text x="110" y="539" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · A*</text>
+<rect x="665" y="524" width="8.1" height="14" rx="7" fill="#147D73"/>
+<text x="683.1" y="538" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">133</text>
+<text x="110" y="557" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · Dijkstra</text>
+<rect x="665" y="542" width="69.6" height="14" rx="7" fill="#8995A5"/>
+<text x="744.6" y="556" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">1,137</text>
+<text x="1745" y="552" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−88.3%</text>
+<text x="110" y="587" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · A*</text>
+<rect x="665" y="572" width="79.1" height="14" rx="7" fill="#147D73"/>
+<text x="754.1" y="586" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">1,292</text>
+<text x="110" y="605" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · Dijkstra</text>
+<rect x="665" y="590" width="115.0" height="14" rx="7" fill="#8995A5"/>
+<text x="790.0" y="604" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">1,878</text>
+<text x="1745" y="600" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−31.2%</text>
+<text x="72" y="659" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#22344A">서울시청 → 종로3가 인근</text>
+<line x1="72" y1="672" x2="1835" y2="672" stroke="#E3E8EF"/>
+<text x="110" y="711" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · A*</text>
+<rect x="665" y="696" width="14.1" height="14" rx="7" fill="#147D73"/>
+<text x="689.1" y="710" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">230</text>
+<text x="110" y="729" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · Dijkstra</text>
+<rect x="665" y="714" width="150.6" height="14" rx="7" fill="#8995A5"/>
+<text x="825.6" y="728" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">2,459</text>
+<text x="1745" y="724" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−90.6%</text>
+<text x="110" y="759" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · A*</text>
+<rect x="665" y="744" width="49.6" height="14" rx="7" fill="#147D73"/>
+<text x="724.6" y="758" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">809</text>
+<text x="110" y="777" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · Dijkstra</text>
+<rect x="665" y="762" width="80.6" height="14" rx="7" fill="#8995A5"/>
+<text x="755.6" y="776" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">1,316</text>
+<text x="1745" y="772" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−38.5%</text>
+<text x="72" y="831" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#22344A">서울시청 → DDP 인근</text>
+<line x1="72" y1="844" x2="1835" y2="844" stroke="#E3E8EF"/>
+<text x="110" y="883" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · A*</text>
+<rect x="665" y="868" width="49.2" height="14" rx="7" fill="#147D73"/>
+<text x="724.2" y="882" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">804</text>
+<text x="110" y="901" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · Dijkstra</text>
+<rect x="665" y="886" width="879.5" height="14" rx="7" fill="#8995A5"/>
+<text x="1554.5" y="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">14,359</text>
+<text x="1745" y="896" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−94.4%</text>
+<text x="110" y="931" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · A*</text>
+<rect x="665" y="916" width="509.8" height="14" rx="7" fill="#147D73"/>
+<text x="1184.8" y="930" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">8,324</text>
+<text x="110" y="949" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · Dijkstra</text>
+<rect x="665" y="934" width="808.1" height="14" rx="7" fill="#8995A5"/>
+<text x="1483.1" y="948" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">13,193</text>
+<text x="1745" y="944" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−36.9%</text>
+<text x="72" y="1003" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#22344A">광화문 → 남대문시장 인근</text>
+<line x1="72" y1="1016" x2="1835" y2="1016" stroke="#E3E8EF"/>
+<text x="110" y="1055" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · A*</text>
+<rect x="665" y="1040" width="188.4" height="14" rx="7" fill="#147D73"/>
+<text x="863.4" y="1054" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">3,076</text>
+<text x="110" y="1073" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · Dijkstra</text>
+<rect x="665" y="1058" width="719.5" height="14" rx="7" fill="#8995A5"/>
+<text x="1394.5" y="1072" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">11,747</text>
+<text x="1745" y="1068" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−73.8%</text>
+<text x="110" y="1103" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · A*</text>
+<rect x="665" y="1088" width="525.0" height="14" rx="7" fill="#147D73"/>
+<text x="1200.0" y="1102" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">8,571</text>
+<text x="110" y="1121" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · Dijkstra</text>
+<rect x="665" y="1106" width="720.1" height="14" rx="7" fill="#8995A5"/>
+<text x="1395.1" y="1120" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">11,757</text>
+<text x="1745" y="1116" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−27.1%</text>
+<text x="72" y="1175" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="23" font-weight="600" fill="#22344A">서울시청 → 남산동 공영주차장 입구</text>
+<line x1="72" y1="1188" x2="1835" y2="1188" stroke="#E3E8EF"/>
+<text x="110" y="1227" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · A*</text>
+<rect x="665" y="1212" width="55.1" height="14" rx="7" fill="#147D73"/>
+<text x="730.1" y="1226" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">899</text>
+<text x="110" y="1245" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">거리 최소 · Dijkstra</text>
+<rect x="665" y="1230" width="313.2" height="14" rx="7" fill="#8995A5"/>
+<text x="988.2" y="1244" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">5,114</text>
+<text x="1745" y="1240" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−82.4%</text>
+<text x="110" y="1275" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · A*</text>
+<rect x="665" y="1260" width="250.7" height="14" rx="7" fill="#147D73"/>
+<text x="925.7" y="1274" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">4,093</text>
+<text x="110" y="1293" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="15" fill="#66768B">시간 최소 · Dijkstra</text>
+<rect x="665" y="1278" width="390.0" height="14" rx="7" fill="#8995A5"/>
+<text x="1065.0" y="1292" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" font-weight="600" fill="#344357">6,368</text>
+<text x="1745" y="1288" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="17" font-weight="600" fill="#147D73">−35.7%</text>
+<rect x="70" y="1396" width="1775" height="82" rx="18" fill="#EAF0F6"/>
+<text x="98" y="1431" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="18" fill="#304157">해석: 이 그래프에서 A*는 12회 모두 Dijkstra와 같은 목적 비용을 찾았고, 각 비교에서 확장 노드 수도 적었습니다.</text>
+<text x="98" y="1461" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif" font-size="16" fill="#637287">탐색량 비교는 실제 주행시간 절감이나 도로 접근 가능성·안전성 검증을 뜻하지 않습니다. 출처: OpenStreetMap contributors, 서울 추출 그래프.</text>
+</svg>
