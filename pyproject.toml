@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-programming-project"
+version = "0.1.0"
+description = "AI-based route planning and explanation agent prototype"
+requires-python = ">=3.10"
+dependencies = [
+  "openai>=2.0.0",
+  "certifi>=2024.2.2",
+  "python-dotenv>=1.0.0",
+  "streamlit>=1.53.0",
+  "osmium>=4.0.0",
+]
+
+[project.optional-dependencies]
+vision = [
+  "streamlit-webrtc>=0.79.0",
+  "ultralytics>=8.3.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.setuptools.packages.find]
+include = ["data*"]
+exclude = ["results*"]

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DrivingPlanExplanation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "간결한 전체 결과 설명. 추천 보류 상태도 사실대로 설명한다."
+    },
+    "selection_explanation": {
+      "type": "string",
+      "description": "계획 함수가 선택한 경로와 선택 기준을 설명한다. 모델이 경로를 다시 선택하지 않는다."
+    },
+    "route_comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": { "type": "string" },
+          "comparison": { "type": "string" }
+        },
+        "required": ["route_id", "comparison"]
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": { "type": "string" },
+          "step_index": { "type": "integer", "minimum": 0 },
+          "description": { "type": "string" }
+        },
+        "required": ["route_id", "step_index", "description"]
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": { "type": "string" },
+          "detail": { "type": "string" }
+        },
+        "required": ["route_id", "detail"]
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": { "type": "string" },
+          "detail": { "type": "string" }
+        },
+        "required": ["route_id", "detail"]
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_path": { "type": "string" },
+          "claim": { "type": "string" }
+        },
+        "required": ["source_path", "claim"]
+      }
+    }
+  },
+  "required": [
+    "summary",
+    "selection_explanation",
+    "route_comparisons",
+    "segments",
+    "risks",
+    "unknowns",
+    "evidence_refs"
+  ]
+}

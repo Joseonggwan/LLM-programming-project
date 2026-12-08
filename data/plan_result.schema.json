@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DrivingPlanResult",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "safety_decision": { "enum": ["allow", "block", "review"] },
+    "safety_reasons": { "type": "array", "items": { "type": "string" } },
+    "route_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": { "type": "string" },
+          "candidate_source": { "type": "string" },
+          "distance_m": { "type": "number", "minimum": 0 },
+          "duration_s": { "type": "number", "minimum": 0 },
+          "safety_decision": { "enum": ["allow", "block", "review"] },
+          "safety_reasons": { "type": "array", "items": { "type": "string" } },
+          "eligible_for_selection": { "type": "boolean" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "maneuver": { "type": ["string", "null"] },
+                "road_name": { "type": ["string", "null"] },
+                "distance_m": { "type": "number", "minimum": 0 },
+                "leg_index": { "type": "integer", "minimum": 0 }
+              },
+              "required": ["maneuver", "road_name", "distance_m", "leg_index"]
+            }
+          }
+        },
+        "required": [
+          "route_id",
+          "candidate_source",
+          "distance_m",
+          "duration_s",
+          "safety_decision",
+          "safety_reasons",
+          "eligible_for_selection",
+          "steps"
+        ]
+      }
+    },
+    "selection_status": { "enum": ["selected", "review", "no_safe_route"] },
+    "recommendation": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "route_id": { "type": "string" },
+            "distance_m": { "type": "number", "minimum": 0 },
+            "duration_s": { "type": "number", "minimum": 0 }
+          },
+          "required": ["route_id", "distance_m", "duration_s"]
+        }
+      ]
+    },
+    "ranked_safe_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "route_id": { "type": "string" },
+          "duration_s": { "type": "number", "minimum": 0 },
+          "distance_m": { "type": "number", "minimum": 0 },
+          "safety_decision": { "const": "allow" }
+        },
+        "required": ["route_id", "duration_s", "distance_m", "safety_decision"]
+      }
+    },
+    "route_search": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "const": "A*" },
+        "graph_source": { "type": "string" },
+        "heuristic": { "type": "string" },
+        "graph_node_count": { "type": "integer", "minimum": 0 },
+        "graph_edge_count": { "type": "integer", "minimum": 0 },
+        "expanded_nodes": { "type": "integer", "minimum": 0 },
+        "objective": { "enum": ["distance", "time"] },
+        "search_cost": { "type": "number", "minimum": 0 },
+        "snap_origin_m": { "type": "number", "minimum": 0 },
+        "snap_destination_m": { "type": "number", "minimum": 0 },
+        "estimated_time_basis": { "type": "string" },
+        "ranked_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "route_id": { "type": "string" },
+              "rank": { "type": "integer", "minimum": 1 },
+              "estimated_duration_s": { "type": "number", "minimum": 0 },
+              "distance_m": { "type": "number", "minimum": 0 },
+              "expanded_nodes": { "type": "integer", "minimum": 0 },
+              "candidate_duration_s": { "type": "number", "minimum": 0 }
+            },
+            "required": [
+              "route_id",
+              "rank",
+              "estimated_duration_s",
+              "distance_m",
+              "expanded_nodes",
+              "candidate_duration_s"
+            ]
+          }
+        },
+        "excluded_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "route_id": { "type": "string" },
+              "safety_decision": { "enum": ["block", "review"] },
+              "reason": { "type": "string" }
+            },
+            "required": ["route_id", "safety_decision", "reason"]
+          }
+        }
+      },
+      "required": [
+        "algorithm",
+        "graph_source",
+        "heuristic",
+        "graph_node_count",
+        "graph_edge_count",
+        "expanded_nodes",
+        "ranked_candidates",
+        "excluded_candidates"
+      ]
+    },
+    "selection_reason": { "type": "string" }
+  },
+  "required": [
+    "scenario_id",
+    "safety_decision",
+    "safety_reasons",
+    "route_assessments",
+    "selection_status",
+    "recommendation",
+    "ranked_safe_routes",
+    "route_search",
+    "selection_reason"
+  ]
+}
